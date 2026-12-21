@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "workspaces": [
+    {
+      "id": "ecommerce-seo",
+      "name": "E-commerce SEO",
+      "kind": "technical",
+      "description": "Search visibility of specialist e-commerce sites: inspectable audits, actionable skills and measured interventions.",
+      "config": {
+        "initial_prompt": "Investigate the factors that influence the organic search visibility of specialist e-commerce websites, particularly online wine retailers.\n\nCompare two specialist retailers that sell some of the same products, initially focusing on pages for an identical product.\n\nInvestigate technical SEO, website architecture, structured data, internal linking, producer pages, product descriptions, indexing, content quality and search intent.\n\nDistinguish documented search-engine requirements from industry assumptions and unverified SEO recommendations.\n\nDevelop reusable skills for systematically auditing specialist e-commerce websites, identifying potential problems and prioritizing improvements.\n\nWhere possible, establish objective methods for evaluating whether the proposed improvements actually work.",
+        "rollout_order": 1,
+        "suggested_workers": [
+          "Technical SEO",
+          "Content",
+          "Competitor analysis",
+          "Structured data",
+          "Evidence"
+        ],
+        "source_policy": "Prefer Google Search Central and other search-engine primary documentation; then independent studies. Label industry opinion and vendor claims as such. Read-only access to public pages; no intrusive scanning, authenticated access or site changes without authorization.",
+        "evaluation_plan": "Local HTML fixtures with known defects and correct controls; read-only audits of equivalent public pages; Search Console baselines only with owner access."
+      },
+      "historical_context": {
+        "design-v0.3": "An example of a note a user might bring: one specialist retailer appears in search results more often than another, although both sell some identical products. This is a user observation, not a verified current ranking or established causal explanation. Recheck URLs, product availability, locale and search conditions at research time."
+      }
+    },
+    {
+      "id": "rnaseq-experimental-design",
+      "name": "RNA-seq & Experimental Design",
+      "kind": "scientific",
+      "description": "Confounding, technical artefacts and statistical validity in bulk RNA-seq; reproducible evaluation.",
+      "config": {
+        "initial_prompt": "Investigate the current best practices for identifying, evaluating and addressing confounding factors and technical artefacts in bulk RNA-seq experiments.\n\nInclude established approaches as well as emerging methods that may offer advantages over conventional approaches.\n\nUse NASA GeneLab rodent spaceflight experiments as a case study, particularly the potential effects of tissue preservation and sample collection procedures on gene expression.\n\nInvestigate statistical methods, software implementations, experimental design considerations and limitations.\n\nProduce evidence-supported knowledge and identify reusable analytical skills that could help a scientist distinguish technical variation from biological signals.\n\nIdentify situations in which computational correction is inappropriate or scientifically unjustifiable.",
+        "rollout_order": 2,
+        "suggested_workers": [
+          "Literature",
+          "Statistics",
+          "Software",
+          "Case study",
+          "Challenger"
+        ],
+        "source_policy": "Prefer peer-reviewed literature, preprints clearly labelled, primary software documentation and NASA OSDR/GeneLab records. Verify dataset accessions and citations independently; never accept a recalled citation without checking it.",
+        "evaluation_plan": "Synthetic balanced, fully confounded, paired-donor and missing-metadata designs; a verified public GeneLab case study."
+      },
+      "historical_context": {
+        "design-v0.3": "An example of a note a user might bring: in a public rodent spaceflight RNA-seq dataset, the first principal component appeared to separate samples by how the tissue was collected and preserved. This is a user-reported analytical observation and research lead, not a verified conclusion. Verify dataset accessions, experimental metadata, source papers and their actual results independently; do not assume that any recalled citation is accurate."
+      }
+    },
+    {
+      "id": "wine-sensory-analysis",
+      "name": "Wine & Sensory Analysis",
+      "kind": "personal",
+      "description": "Personal workspace: mid-palate quality, mouthfeel and structure; preference-aware recommendations from tasting feedback.",
+      "config": {
+        "initial_prompt": "Investigate the characteristics that contribute to an exceptional mid-palate in wine.\n\nResearch the scientific foundations of mouthfeel, texture, acidity, phenolic composition, polysaccharides, lees ageing, oak maturation, concentration and the temporal development of flavour.\n\nInvestigate how experienced wine critics, winemakers, sommeliers and wine enthusiasts describe mid-palate quality.\n\nIdentify producers, grape varieties, regions and winemaking approaches frequently associated with exceptional mid-palate depth, texture and complexity.\n\nCompare several classic regions with different climates and winemaking traditions.\n\nDevelop reusable skills for evaluating wine tasting notes, identifying wines with particular structural characteristics and making personalized recommendations.\n\nDistinguish scientific evidence from expert opinion, commercial descriptions and individual preferences.\n\nEstablish a method for refining recommendations using subsequent tasting experiences and feedback.",
+        "rollout_order": 3,
+        "suggested_workers": [
+          "Wine science",
+          "Winemaking",
+          "Critics",
+          "Producers",
+          "Community"
+        ],
+        "source_policy": "Separate scientific evidence (sensory science, wine chemistry), expert opinion, commercial descriptions and community anecdotes. Personal preferences stay in this workspace and never become general wine knowledge.",
+        "evaluation_plan": "Fixed set of sourced tasting descriptions; recommendations recorded before feedback; held-out user judgments; counterexamples."
+      },
+      "historical_context": {
+        "design-v0.3": "An example of a note a user might bring: a taster who values a creamy texture, aromatic complexity that is not overwhelming, and restrained fruit in the mid-palate. This is a personal, user-reported preference, not universal wine science. Import it only in the personal workspace and retain the original wording or an accurately attributed summary."
+      }
+    }
+  ]
+}

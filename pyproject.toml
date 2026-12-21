@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligence"
+version = "0.1.0"
+description = "Intelligence: governed knowledge, skills and memory on a Claude Code research runtime"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk==0.2.190", "jsonschema>=4.20", "psycopg>=3.2", "psycopg-pool>=3.2",
+    "fastapi>=0.115", "uvicorn>=0.30", "httpx", "pypdf>=5", "pillow>=10",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+intelligence = ["db/migrations/*.sql", "seed/*.json", "static/swatches/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

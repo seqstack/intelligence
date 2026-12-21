@@ -1,0 +1,62 @@
+/* The skill library: stars, ranked cards, search, and the skills beside a lesson. */
+
+/* A star you give a skill. Outlined when off, filled violet when on; it answers by moving, like other targets. */
+.star { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); transition: transform .2s var(--ease), color .2s var(--ease), background .2s var(--ease); }
+.star svg { fill: none; stroke: currentColor; transition: fill .2s var(--ease); }
+.star:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-text); transform: translateY(-1px); }
+.star.on { color: var(--accent); } .star.on svg { fill: currentColor; }
+.star:active:not(:disabled) { transform: scale(.92); }
+.star:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Search, and where to look */
+.lib-search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 4px 0 22px; }
+.lib-search input[type="search"] { flex: 1 1 280px; min-width: 0; font-size: 15px; padding: 10px 14px; border-radius: 12px; }
+
+.lib-writing { list-style: none; margin: 0 0 18px; padding: 10px 16px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; }
+.lib-writing li { padding: 3px 0; }
+
+.lib-group { margin: 0 0 26px; }
+.lib-group h2 { display: inline; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+section.lib-group > h2 { display: block; margin-bottom: 10px; }
+details.lib-group > summary { cursor: pointer; list-style-position: outside; margin-bottom: 10px; }
+details.lib-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* A card with the star beside it: the card is the link, the star a separate button (never nested). */
+.lib-list { gap: 10px; }
+.lib-card { position: relative; }
+.lib-card > a.card { display: flex; flex-direction: column; gap: 4px; padding: 16px 64px 16px 20px; color: var(--text); text-decoration: none;
+  transition: transform .2s var(--ease), border-color .2s var(--ease); }
+.lib-card > .star { position: absolute; top: 12px; right: 14px; }
+.lib-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.lib-meta { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.lib-meta [class*="dot"] { margin-right: 6px; }
+.lib-card.dormant > a.card, .lib-card.state-failed > a.card, .lib-card.state-retired > a.card { box-shadow: none; background: transparent; }
+.lib-card.dormant b, .lib-card.state-retired b, .lib-card.state-failed b { color: var(--muted); }
+
+.lib-tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+.lib-tag.accent { background: var(--accent-soft); color: var(--accent-text); }
+.lib-tag.info { background: var(--info-bg); color: var(--info); }
+.lib-tag.muted { background: var(--muted-bg); color: var(--muted); }
+
+.lib-auto { display: flex; gap: 8px; align-items: flex-start; max-width: 640px; margin-top: 30px; color: var(--muted); }
+.lib-auto input { margin-top: 3px; }
+
+/* Beside a lesson */
+.page-skills { background: var(--panel); border: 1px solid var(--accent-line); border-radius: 14px; padding: 14px 16px; }
+.page-skills ul { display: grid; gap: 6px; }
+.topic-rail .page-skills li { display: flex; align-items: flex-start; gap: 4px; padding: 0; }
+.page-skills li > a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; margin: 0 -8px; border-radius: 10px;
+  color: var(--text); text-decoration: none; transition: background .2s var(--ease); }
+.page-skills li > a:hover { background: var(--accent-soft); }
+.page-skills li > a b { font-weight: 600; } .page-skills li > a b + .lib-tag { align-self: flex-start; }
+.page-skills li > a > span:not(.lib-tag) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.page-skills li > .star { width: 30px; height: 30px; margin-top: 2px; }
+.page-skills p { margin: 8px 0 0; }
+.page-skills > .link-button { display: inline-block; margin-top: 10px; }
+
+/* The skill page */
+.sk-title { display: flex; align-items: center; gap: 10px; } .sk-title .star { width: 42px; height: 42px; }
+.sk-head p.sk-pages { margin-top: 4px; font-size: 14.5px; }
+
+@media (prefers-reduced-motion: reduce) { .star, .lib-card > a.card { transition: none; } }

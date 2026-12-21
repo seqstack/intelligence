@@ -1,0 +1,27 @@
+runs/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+backups/
+
+# the marketing site: kept in a git repo of its own, never pushed
+site/
+
+# build output and dependencies
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+.DS_Store
+
+# screenshots and review output from design QA
+.jury/
+web/*.png
+pj-*.png
+
+# research output from the app (personal notes, not source)
+reports/
+research_notes/
+
+# personal: the original design brief and the Phase 0 results for one account
+Intelligence_Design_v0.3.html
+PHASE0.md
